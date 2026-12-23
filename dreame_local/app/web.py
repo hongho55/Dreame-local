@@ -15,7 +15,7 @@ from typing import Any
 from aiohttp import web
 
 import events
-from device import Device, MODE, SUCTION, WATER
+from device import Device, MODE, SUCTION, WATER, upload_root
 
 log = logging.getLogger("web")
 
@@ -108,7 +108,9 @@ class Web:
     async def mapcheck(self, request: web.Request) -> web.Response:
         """Prueft den zuletzt hochgeladenen Kartenblob (Format/Header)."""
         root = self.data_dir / "uploads"
-        name = request.query.get("name") or f"ali_dreame/{self.dev.uid}/{self.dev.did}/9"
+        name = request.query.get("name") or str(
+            (upload_root(self.data_dir, self.dev.uid, self.dev.did) / "9").relative_to(root)
+        )
         target = root / name
         if not target.is_file():
             candidates = (

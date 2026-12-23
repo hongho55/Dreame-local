@@ -27,7 +27,7 @@ from web import Web
 
 HERE = Path(__file__).resolve().parent
 OPTIONS = Path(os.environ.get("OPTIONS_FILE", "/data/options.json"))
-VERSION = "0.9.1-x40.9"
+VERSION = "0.9.12-x40.11"
 
 
 def load_options() -> dict:

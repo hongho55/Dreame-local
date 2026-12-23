@@ -19,7 +19,7 @@ from urllib.parse import quote
 from aiohttp import web
 
 import events
-from device import Device
+from device import Device, upload_root
 
 log = logging.getLogger("api")
 
@@ -310,7 +310,7 @@ class DreameApi:
         (Map-List 9 bzw. 9.frame), nicht den kleinen P-Frame, und markieren
         sie als wiederhergestellte/aktuelle Karte.
         """
-        root = self.data_dir / "uploads" / f"ali_dreame/{self.dev.uid}/{self.dev.did}"
+        root = upload_root(self.data_dir, self.dev.uid, self.dev.did)
         frame = root / "9.frame"
         try:
             if frame.is_file() and frame.stat().st_size > 1000:

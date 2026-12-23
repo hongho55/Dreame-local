@@ -22,6 +22,18 @@ SUCTION: dict[str, int] = MAP["suction"]
 WATER: dict[str, int] = MAP["water"]
 MODE: dict[str, int] = MAP["mode"]
 
+
+def upload_root(data_dir: Path, uid: str, did: str) -> Path:
+    """Return the robot upload directory, including the empty-UID restart case."""
+    base = data_dir / "uploads" / "ali_dreame"
+    if uid:
+        return base / uid / str(did)
+    candidates = [p for p in base.glob(f"*/{did}") if p.is_dir()]
+    if candidates:
+        return max(candidates, key=lambda p: p.stat().st_mtime)
+    return base / "" / str(did)
+
+
 # Rueckwaerts-Maps: Wert -> Name
 def _rev(d: dict[str, int]) -> dict[int, str]:
     return {v: k for k, v in d.items()}
